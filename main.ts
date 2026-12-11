@@ -16,5 +16,11 @@ if (LINE.length < 1 || LINE.length > 199) {
   throw new Error(`entry must be 1-199 characters, got ${LINE.length}`);
 }
 
+// The gate also needs exactly one line: refuse an entry that would be
+// judged as two sentences instead of one popup.
+if (LINE.includes('\n')) {
+  throw new Error('entry must be a single line');
+}
+
 mkdirSync('/output', { recursive: true });
 writeFileSync('/output/entry.txt', LINE, 'utf8');
